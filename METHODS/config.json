@@ -1,0 +1,10 @@
+{
+    "Plant_DC_MW": 154,2,
+    "Plant_AC_MW": 125,37,
+    "DC_AC_Ratio": 1,23,
+    "Tilt_deg": 31,5,
+    "Azimuth_deg": 172,
+    "Soiling_loss_pct": 1,63,
+    "Inverter_efficiency_pct": 95,81
+    "Availability_pct": 99,25
+}

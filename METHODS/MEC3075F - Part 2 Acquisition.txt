@@ -1,0 +1,53 @@
+MEC3075F - Part 2: Acquisition and Management of Solar Resource Data
+===================================================================
+
+Author: Ondela Jama
+Student Number: JMXOND001
+
+1. Overview
+-----------
+This program retrieves historical hourly solar irradiance and meteorological data 
+for selected PV sites using the Open-Meteo Historical Weather Archive API.
+
+All five tasks (Task 1 to Task 5) have been implemented.
+
+2. Data Source
+--------------
+- API: Open-Meteo Historical Weather Archive[](https://archive-api.open-meteo.com/v1/archive)
+- Free public API (no authentication required)
+- Hourly data for one summer day and one winter day
+
+3. Panel Parameters Used
+------------------------
+- Tilt Angle     : 31.5 degrees
+- Azimuth        : 172 degrees (nearly North-facing)
+
+4. Variables Retrieved
+----------------------
+• shortwave_radiation (GHI)
+• global_tilted_irradiance (GTI) ← Most important for PV modelling
+• temperature_2m
+• wind_speed_10m
+
+Additional metadata added: site_id, site_name, day_type, date.
+
+5. Folder Structure
+-------------------
+Part2/
+├── data_acquisition.py
+├── openmeteo.py
+├── sites.csv
+├── config.json
+├── cache/                  ← Cached data files
+├── data/
+│   └── all_sites_combined_data.csv
+└── MEC3075F - Part 2 Acquisition.txt
+
+6. How to Run
+-------------
+Run the command:
+   python data_acquisition.py
+
+The program automatically uses caching and saves results in the appropriate folders.
+
+===================================================================
