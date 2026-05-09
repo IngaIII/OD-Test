@@ -76,7 +76,7 @@ def fetch_site_day(site: pd.Series, date_str: str, day_type: str):
     site_id = str(site.get('Site_ID', 'Unknown')).strip()
     site_name = str(site.get('Name', 'Unknown'))
     
-    cache_file = get_cache_filename(site_id, date_str, float(site.get['Latitude'), float(site.get['Longitude'])) # creating the filename (made it get lat and lon cause what are chances these 2 match?
+    cache_file = get_cache_filename(site_id, date_str, float(site.get['Latitude']), float(site.get['Longitude'])) # creating the filename (made it get lat and lon cause what are chances these 2 match?
     
     # Check if we already have this data saved in cache
     # Yea we can safely do this now...
