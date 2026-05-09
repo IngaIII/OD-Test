@@ -55,9 +55,9 @@ def load_sites(file_path: str = "sites.csv") -> pd.DataFrame:
     return df
 
 # create a unique filename for each site and date
-
-def get_cache_filename(site_id: str, date_str: str) -> Path:
-    file_name =cache_dir / f"{site_id}_{date_str}_tilt{int(tilt)}_az{int(azimuth)}.csv"
+# So I think the file was being cached once and then the wrapper api was never called again cause such a file already exists in the directory. Shit happens...
+def get_cache_filename(site_id: str, date_str: str, lat: float, lon: float) -> Path:
+    file_name =cache_dir / f"{site_id}_{date_str}_tilt{int(tilt)}_az{int(azimuth)}_{round(lat,3)}_{round(lon,3)}.csv"
     return file_name
 
 
@@ -76,9 +76,10 @@ def fetch_site_day(site: pd.Series, date_str: str, day_type: str):
     site_id = str(site.get('Site_ID', 'Unknown')).strip()
     site_name = str(site.get('Name', 'Unknown'))
     
-    cache_file = get_cache_filename(site_id, date_str) # creating the filename
+    cache_file = get_cache_filename(site_id, date_str, float(site.get['Latitude'), float(site.get['Longitude'])) # creating the filename (made it get lat and lon cause what are chances these 2 match?
     
     # Check if we already have this data saved in cache
+    # Yea we can safely do this now...
     if cache_file.exists():
         print(f"Loaded from cache  {site_id} | {date_str} , ({day_type})")
         df = pd.read_csv(cache_file)
